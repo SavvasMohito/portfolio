@@ -1,3 +1,17 @@
+<div class="backdrop" />
+<div class="backdrop filtered" />
+<div class="title">
+  <img class="laptop" src="laptop.svg" alt="" />
+  <div class="separator" />
+  <h1>
+    Savvas Mantzouranidis
+    <small>Software Engineer</small>
+  </h1>
+</div>
+
+<!-- svelte-ignore a11y-missing-content -->
+<a href="#introduction" class="scroll-down" />
+
 <style lang="scss">
   .backdrop {
     position: absolute;
@@ -36,15 +50,15 @@
 
       @media screen and (min-width: 490px) {
         letter-spacing: 3px;
-        font-size: 2.5rem;
+        font-size: 2rem;
       }
 
       @media screen and (min-width: 510px) {
-        font-size: 3.25rem;
+        font-size: 2.5rem;
       }
 
       @media screen and (min-width: 768px) {
-        font-size: 4rem;
+        font-size: 3.25rem;
       }
 
       small {
@@ -112,28 +126,15 @@
 
   @keyframes fade_move_down {
     0% {
-      transform:translate(0, -10px) rotate(45deg);
+      transform: translate(0, -10px) rotate(45deg);
       opacity: 0;
     }
     50% {
       opacity: 1;
     }
     100% {
-      transform:translate(0, 10px) rotate(45deg);
+      transform: translate(0, 10px) rotate(45deg);
       opacity: 0;
     }
   }
 </style>
-
-<div class="backdrop" />
-<div class="backdrop filtered" />
-<div class="title">
-  <img class="laptop" src="laptop.svg" alt=""/>
-  <div class="separator" />
-  <h1>Chalarangelo
-    <small>Web developer</small>
-  </h1>
-</div>
-
-<!-- svelte-ignore a11y-missing-content -->
-<a href="#introduction" class="scroll-down"></a>

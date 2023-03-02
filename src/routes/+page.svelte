@@ -10,11 +10,10 @@
   let activeSectionId = null;
 
   const handleScroll = () => {
-    const scrollPos = document.documentElement.scrollTop +
-      0.333 * document.documentElement.clientHeight;
-    const activeSection = Object
-      .values(sectionComponents)
-      .map(s => {
+    const scrollPos =
+      document.documentElement.scrollTop + 0.333 * document.documentElement.clientHeight;
+    const activeSection = Object.values(sectionComponents)
+      .map((s) => {
         const el = s.getElement();
         const visible = el.offsetTop <= scrollPos;
         return [el, visible];
@@ -28,37 +27,32 @@
 </script>
 
 <svelte:head>
-  <title>Angelos Chalaris - Web Developer</title>
-  <meta name="description" content="Angelos Chalaris (chalarangelo) is a web developer from Greece.">
-  <meta name="author" content="Angelos Chalaris (chalarangelo)">
-  <meta property="og:title" content="Angelos Chalaris (chalarangelo)">
-  <meta property="og:type" content="website">
-  <meta property="og:description" content="Angelos Chalaris (chalarangelo) is a web developer from Greece.">
-  <meta property="og:image" content="https://avatars2.githubusercontent.com/u/8281875?v=4">
+  <title>Savvas Mantzouranidis - Software Engineer</title>
+  <meta name="description" content="Savvas Mantzouranidis is a Bristol based software engineer." />
+  <meta name="author" content="Savvas Mantzouranidis" />
+  <meta property="og:title" content="Savvas Mantzouranidis" />
+  <meta property="og:type" content="website" />
+  <meta
+    property="og:description"
+    content="Savvas Mantzouranidis is a Bristol based software engineer."
+  />
+  <meta property="og:image" content="https://avatars2.githubusercontent.com/u/8281875?v=4" />
 </svelte:head>
 
-<svelte:window
-  on:scroll={handleScroll}
-/>
+<svelte:window on:scroll={handleScroll} />
 
 <Header
-  sections={sectionIds.map(id => [id, sections[id].shortTitle])}
+  sections={sectionIds.map((id) => [id, sections[id].shortTitle])}
   activeSection={activeSectionId}
 />
 
 {#each sectionIds as sectionId}
   {#if sectionId === 'introduction'}
-  <Section
-    section={sections[sectionId]}
-    bind:this={sectionComponents[sectionId]}
-  >
-    <Intro />
-  </Section>
+    <Section section={sections[sectionId]} bind:this={sectionComponents[sectionId]}>
+      <Intro />
+    </Section>
   {:else}
-    <Section
-      section={sections[sectionId]}
-      bind:this={sectionComponents[sectionId]}
-    />
+    <Section section={sections[sectionId]} bind:this={sectionComponents[sectionId]} />
   {/if}
 {/each}
 

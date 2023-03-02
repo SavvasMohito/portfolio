@@ -1,6 +1,49 @@
+<script>
+  import { onMount } from 'svelte';
+
+  let now = new Date(),
+    year;
+
+  onMount(() => {
+    year = now.getFullYear();
+  });
+</script>
+
+<footer class="col-full container">
+  <div>
+    <p>
+      Base website template by <a
+        href="https://www.chalarangelo.me/"
+        rel="noopener noreferrer"
+        target="_blank">Angelos Chalaris</a
+      >
+      | Forked and customized by Savvas Mantzouranidis &copy; {year}<br />
+      Photo by
+      <a
+        href="https://www.peakpx.com/en/hd-wallpaper-desktop-nbbai"
+        rel="noopener noreferrer"
+        target="_blank">Peakpx</a
+      >
+      | Icons made by
+      <a
+        href="https://www.flaticon.com/authors/dave-gandy"
+        rel="noopener noreferrer"
+        target="_blank">Dave Gandy</a
+      >
+      and <a href="https://www.freepik.com/" rel="noopener noreferrer" target="_blank">Freepik</a>
+      from <a href="https://www.flaticon.com/" target="_blank">Flaticon</a>, as well as
+      <a href="https://twitter.com/colebemis" rel="noopener noreferrer" target="_blank"
+        >Cole Blemis</a
+      >
+      from
+      <a href="https://feathericons.com/" rel="noopener noreferrer" target="_blank">Feather</a>
+    </p>
+  </div>
+</footer>
+
 <style lang="scss">
   footer {
-    background:linear-gradient(180deg, #f7f7f7 0%, #f0f0f0 100%);
+    background: linear-gradient(180deg, #f7f7f7 0%, #f0f0f0 100%);
     margin-top: 44px;
     display: grid;
     grid-template-columns: repeat(12, 1fr);
@@ -25,7 +68,10 @@
       }
     }
 
-    p, a, a:link, a:visited {
+    p,
+    a,
+    a:link,
+    a:visited {
       font-size: 0.8rem;
       color: #666;
       line-height: 1.4;
@@ -36,12 +82,3 @@
     }
   }
 </style>
-
-<footer class="col-full container">
-  <div>
-    <p>Designed and developed by Angelos Chalaris &copy; 2017 - 2022<br/>
-      Photo by <a href="https://unsplash.com/photos/OQr38nR9DDs?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" rel="noopener noreferrer" target="_blank">Sander Crombach</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" rel="noopener noreferrer" target="_blank">Unsplash</a><br/>
-      Icons made by <a href="https://www.flaticon.com/authors/dave-gandy" rel="noopener noreferrer" target="_blank">Dave Gandy</a> and <a href="https://www.freepik.com/" rel="noopener noreferrer" target="_blank">Freepik</a> from <a href="https://www.flaticon.com/" target="_blank">Flaticon</a>, as well as <a href="https://twitter.com/colebemis" rel="noopener noreferrer" target="_blank">Cole Blemis</a> from <a href="https://feathericons.com/" rel="noopener noreferrer" target="_blank">Feather</a>
-    </p>
-  </div>
-</footer>
