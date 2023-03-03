@@ -1,93 +1,101 @@
-<div class="flex-container">
-  <div class="flex-media-obj">
-    <img
-      src="https://avatars.githubusercontent.com/u/45666401?v=4"
-      class="profile-picture"
-      alt="Savvas Mantzouranidis"
-    />
-  </div>
-  <div class="flex-fill">
-    <h1>
-      Savvas Mantzouranidis
-      <small
-        ><svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          style="margin-right: 8px;"
-        >
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-          <circle cx="12" cy="10" r="3" />
-        </svg>Bristol, United Kingdom</small
-      >
-    </h1>
-    <a href="mailto:s.mantzouranidis@gmail.com" target="_blank" class="social-icon" title="Email"
-      ><svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-        <polyline points="22,6 12,13 2,6" />
-      </svg></a
-    >
-    <a
-      href="https://github.com/SavvasMohito"
-      target="_blank"
-      rel="noreferrer"
-      class="social-icon"
-      title="GitHub"
-      ><svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path
-          d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+<section class="col-centered container" id="home">
+  <div class="col-full">
+    <div class="flex-container">
+      <div class="flex-media-obj">
+        <img
+          src="https://avatars.githubusercontent.com/u/45666401?v=4"
+          class="profile-picture"
+          alt="Savvas Mantzouranidis"
         />
-      </svg></a
-    >
-    <a
-      href="https://www.linkedin.com/in/savvas-mantzouranidis"
-      target="_blank"
-      rel="noreferrer"
-      class="social-icon"
-      title="LinkedIn"
-      ><svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-        <rect x="2" y="9" width="4" height="12" />
-        <circle cx="4" cy="4" r="2" />
-      </svg></a
-    >
-    <!-- <a
+      </div>
+      <div class="flex-fill">
+        <h1>
+          Savvas Mantzouranidis
+          <small
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="margin-right: 8px;"
+            >
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>Bristol, United Kingdom</small
+          >
+        </h1>
+        <a
+          href="mailto:s.mantzouranidis@gmail.com"
+          target="_blank"
+          class="social-icon"
+          title="Email"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg></a
+        >
+        <a
+          href="https://github.com/SavvasMohito"
+          target="_blank"
+          rel="noreferrer"
+          class="social-icon"
+          title="GitHub"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+            />
+          </svg></a
+        >
+        <a
+          href="https://www.linkedin.com/in/savvas-mantzouranidis"
+          target="_blank"
+          rel="noreferrer"
+          class="social-icon"
+          title="LinkedIn"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+            />
+            <rect x="2" y="9" width="4" height="12" />
+            <circle cx="4" cy="4" r="2" />
+          </svg></a
+        >
+        <!-- <a
       href="https://stackoverflow.com/users/1650200/angelos-chalaris?tab=profile"
       target="_blank"
       rel="noreferrer"
@@ -112,29 +120,29 @@
         />
       </svg></a
     > -->
-    <a
-      href="https://twitter.com/mantzouranidis"
-      target="_blank"
-      rel="noreferrer"
-      class="social-icon"
-      title="Twitter"
-      ><svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path
-          d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"
-        />
-      </svg></a
-    >
-    <!-- <a
+        <a
+          href="https://twitter.com/mantzouranidis"
+          target="_blank"
+          rel="noreferrer"
+          class="social-icon"
+          title="Twitter"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"
+            />
+          </svg></a
+        >
+        <!-- <a
       href="https://codepen.io/chalarangelo"
       target="_blank"
       rel="noreferrer"
@@ -158,7 +166,7 @@
         <line x1="12" y1="2" x2="12" y2="8.5" />
       </svg></a
     > -->
-    <!-- <a
+        <!-- <a
       href="https://medium.com/@chalarangelo"
       target="_blank"
       rel="noreferrer"
@@ -180,28 +188,56 @@
         />
       </svg></a
     > -->
+      </div>
+    </div>
+
+    <h2>Introduction</h2>
+
+    <p>
+      I'm Angelos Chalaris, {new Date(new Date() - new Date('1999-03-18')).getFullYear() - 1970} years
+      old, a web developer from <strong>Athens, Greece.</strong> Programming is not just a career
+      path for me, but also a hobby and a passion of mine. I have a BSc in Computer Science and a
+      MSc in Advanced Information Systems I started coding sometime around 2011, which is when I
+      started studying
+      <strong>Computer Science</strong>
+      in the University of Piraeus. After getting my BSc, I studied for a MSc in Advanced Information
+      Systems with a concentration in <strong>Advanced Software Development Technologies</strong>.
+      I've worked with various technologies in the past, but recently I've taken an interest in web
+      development and web applications.
+    </p>
+
+    <p>
+      <strong>Skills:</strong> HTML, CSS, JavaScript, Node.js, Sass/SCSS, React, jQuery, MySQL/MariaDB,
+      Git
+    </p>
   </div>
-</div>
-
-<h2>Introduction</h2>
-
-<p>
-  I'm Angelos Chalaris, {new Date(new Date() - new Date('1999-03-18')).getFullYear() - 1970} years old,
-  a web developer from <strong>Athens, Greece.</strong> Programming is not just a career path for
-  me, but also a hobby and a passion of mine. I have a BSc in Computer Science and a MSc in Advanced
-  Information Systems I started coding sometime around 2011, which is when I started studying
-  <strong>Computer Science</strong>
-  in the University of Piraeus. After getting my BSc, I studied for a MSc in Advanced Information Systems
-  with a concentration in <strong>Advanced Software Development Technologies</strong>. I've worked
-  with various technologies in the past, but recently I've taken an interest in web development and
-  web applications.
-</p>
-
-<p>
-  <strong>Skills:</strong> HTML, CSS, JavaScript, Node.js, Sass/SCSS, React, jQuery, MySQL/MariaDB, Git
-</p>
+</section>
 
 <style lang="scss">
+  section {
+    padding: 14px 8px;
+
+    @media screen and (min-width: 560px) {
+      padding: 20px 12px;
+    }
+  }
+
+  .col-centered {
+    grid-column: span 12;
+    max-width: 100%;
+
+    @media screen and (min-width: 768px) {
+      grid-column: 3/11;
+    }
+
+    @media screen and (min-width: 1280px) {
+      grid-column: 4/10;
+    }
+  }
+
+  .col-full {
+    grid-column: span 12;
+  }
   h1 {
     font-size: 3rem;
     margin-bottom: 8px;

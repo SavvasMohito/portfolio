@@ -49,9 +49,8 @@
     activeSection={activeSectionId}
   />
 
-  <Section section={sections['introduction']} bind:this={sectionComponents['introduction']}>
-    <Intro />
-  </Section>
+  <Intro />
+
   {#each records as section}
     <Section {section} bind:this={sectionComponents[section.name]} />
   {/each}
