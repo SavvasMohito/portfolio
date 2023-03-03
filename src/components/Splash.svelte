@@ -4,7 +4,7 @@
   <img class="laptop" src="laptop.svg" alt="" />
   <div class="separator" />
   <h1>
-    Savvas Mantzouranidis
+    SAVMAN.DEV
     <small>Software Engineer</small>
   </h1>
 </div>
@@ -50,15 +50,15 @@
 
       @media screen and (min-width: 490px) {
         letter-spacing: 3px;
-        font-size: 2rem;
-      }
-
-      @media screen and (min-width: 510px) {
         font-size: 2.5rem;
       }
 
-      @media screen and (min-width: 768px) {
+      @media screen and (min-width: 510px) {
         font-size: 3.25rem;
+      }
+
+      @media screen and (min-width: 768px) {
+        font-size: 4rem;
       }
 
       small {
