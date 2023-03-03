@@ -12,10 +12,14 @@
 <footer class="col-full container">
   <div>
     <p>
-      Base website template by <a
-        href="https://www.chalarangelo.me/"
+      Built with SvelteKit, PocketBase, Typescript and Tailwind CSS | Hosted on <a
+        href="https://fly.io"
         rel="noopener noreferrer"
-        target="_blank">Angelos Chalaris</a
+        target="_blank">fly.io</a
+      > <br />
+      Base website template by
+      <a href="https://www.chalarangelo.me/" rel="noopener noreferrer" target="_blank"
+        >Angelos Chalaris</a
       >
       | Forked and customized by Savvas Mantzouranidis &copy; {year}<br />
       Photo by
@@ -31,7 +35,8 @@
         target="_blank">Dave Gandy</a
       >
       and <a href="https://www.freepik.com/" rel="noopener noreferrer" target="_blank">Freepik</a>
-      from <a href="https://www.flaticon.com/" target="_blank">Flaticon</a>, as well as
+      from <a href="https://www.flaticon.com/" target="_blank" rel="noreferrer">Flaticon</a>, as
+      well as
       <a href="https://twitter.com/colebemis" rel="noopener noreferrer" target="_blank"
         >Cole Blemis</a
       >
