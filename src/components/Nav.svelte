@@ -6,12 +6,28 @@
 
   const toggleNavbar = () => {
     navbarOpen = !navbarOpen;
-  }
+  };
 
   const handleSectionClick = () => {
     navbarOpen = false;
-  }
+  };
 </script>
+
+<div class="nav-icon{navbarOpen ? ' open' : ''}" on:click={toggleNavbar}>
+  <span /><span /><span /><span />
+</div>
+<nav class={navbarOpen ? ' open' : ''}>
+  <ul>
+    {#each sections as section}
+      <li
+        class={activeSection === section ? 'selected' : ''}
+        on:click={() => handleSectionClick(section)}
+      >
+        <a href="#{section}">{section.charAt(0).toUpperCase() + section.slice(1)}</a>
+      </li>
+    {/each}
+  </ul>
+</nav>
 
 <style lang="scss">
   nav {
@@ -47,19 +63,23 @@
         transition: all 0.5s ease;
         flex: 1 1 auto;
         padding: 0.75rem 0.5rem;
-        &:hover, &:focus {
+        &:hover,
+        &:focus {
           background: #3c71da;
           color: #fff;
         }
 
         @media screen and (min-width: 560px) {
-
           &.selected {
             border-bottom: 3px solid #3c71da;
           }
         }
 
-        a, a:link, a:visited, a:active, a:hover {
+        a,
+        a:link,
+        a:visited,
+        a:active,
+        a:hover {
           letter-spacing: 1px;
           width: 100%;
           height: 100%;
@@ -71,7 +91,6 @@
     }
 
     @media screen and (min-width: 560px) {
-
       ul {
         flex-direction: row;
       }
@@ -86,12 +105,11 @@
     bottom: 0;
     right: 0;
     transform: scale(1.25);
-    transition: .5s ease-in-out;
+    transition: 0.5s ease-in-out;
     background: #1556d6;
     border-radius: 100%;
-    box-shadow: 0 2px 2px 0 rgba(0,0,0,.14),
-      0 3px 1px -2px rgba(0,0,0,.12),
-      0 1px 5px 0 rgba(0,0,0,.2);
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 3px 1px -2px rgba(0, 0, 0, 0.12),
+      0 1px 5px 0 rgba(0, 0, 0, 0.2);
     cursor: pointer;
     z-index: 100;
 
@@ -105,7 +123,7 @@
       opacity: 1;
       left: 7px;
       transform: rotate(0deg);
-      transition: .25s ease-in-out;
+      transition: 0.25s ease-in-out;
     }
 
     span:nth-child(1) {
@@ -146,22 +164,3 @@
     }
   }
 </style>
-
-<div
-  class="nav-icon{navbarOpen ? ' open': ''}"
-  on:click={toggleNavbar}
->
-  <span /><span /><span /><span />
-</div>
-<nav class="{navbarOpen ? ' open': ''}">
-  <ul>
-    {#each sections as [id, title]}
-      <li
-        class="{activeSection === id ? 'selected' : ''}"
-        on:click={() => handleSectionClick(id)}
-      >
-          <a href="#{id}">{title}</a>
-      </li>
-    {/each}
-  </ul>
-</nav>

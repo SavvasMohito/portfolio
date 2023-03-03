@@ -186,7 +186,7 @@
 <h2>Introduction</h2>
 
 <p>
-  I'm Angelos Chalaris, {new Date(new Date() - new Date('1993-12-08')).getFullYear() - 1970} years old,
+  I'm Angelos Chalaris, {new Date(new Date() - new Date('1999-03-18')).getFullYear() - 1970} years old,
   a web developer from <strong>Athens, Greece.</strong> Programming is not just a career path for
   me, but also a hobby and a passion of mine. I have a BSc in Computer Science and a MSc in Advanced
   Information Systems I started coding sometime around 2011, which is when I started studying

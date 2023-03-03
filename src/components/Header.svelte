@@ -1,10 +1,16 @@
-<script>
+<script lang="ts">
   import Splash from './Splash.svelte';
   import Nav from './Nav.svelte';
 
-  export let sections;
+  export let sections: string[];
   export let activeSection;
 </script>
+
+<header>
+  <Splash />
+</header>
+
+<Nav {sections} {activeSection} />
 
 <style>
   header {
@@ -16,12 +22,3 @@
     grid-column: span 12;
   }
 </style>
-
-<header>
-  <Splash />
-</header>
-
-<Nav
-  sections={sections}
-  activeSection={activeSection}
-/>

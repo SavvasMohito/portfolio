@@ -1,10 +1,57 @@
-<script>
+<script lang="ts">
   export let section;
-
-  let sectionElement;
-
-  export const getElement = () => sectionElement;
+  import { FullList, Record } from 'svelte-pocketbase';
+  import Date from './Date.svelte';
 </script>
+
+<section class="col-centered container" id={section.name}>
+  <div class="col-full">
+    <slot>
+      <h2>{section.title}</h2>
+      <FullList collection={section.name} batch={50} query={{ sort: '-start_date' }} let:records>
+        {#each records as item}
+          <div class="flex-container">
+            <div class="flex-media-logo">
+              <Record collection="photos" id={item.photo} query={{ $autoCancel: false }} let:record>
+                <img
+                  src="https://pb.savman.dev/api/files/photos/{record.id}/{record.photo}"
+                  alt={item.subtitle}
+                />
+              </Record>
+            </div>
+            <div class="flex-title">
+              <h3>
+                {item.title}
+                {#if item.link}
+                  <a href={item.link} target="_blank" rel="noreferrer">
+                    <img src="/assets/link-external.svg" alt={item.title} />
+                  </a>
+                {/if}
+                <small>{item.subtitle}</small>
+                {#if item.location}
+                  <small class="location">{item.location}</small>
+                {/if}
+                <Date bind:start={item.start_date} bind:end={item.end_date} />
+              </h3>
+            </div>
+          </div>
+          <div class="content-left-offset">
+            {#if item.description}
+              <p>{item.description}</p>
+            {/if}
+            {#if item.points && item.points.length}
+              <ul>
+                {#each item.points as point}
+                  <li>{point}</li>
+                {/each}
+              </ul>
+            {/if}
+          </div>
+        {/each}
+      </FullList>
+    </slot>
+  </div>
+</section>
 
 <style lang="scss">
   section {
@@ -34,7 +81,7 @@
 
   h2 {
     font-size: 3.25rem;
-    letter-spacing: -.1rem;
+    letter-spacing: -0.1rem;
     margin-left: -4px;
 
     &::after {
@@ -86,11 +133,6 @@
       small {
         font-size: 0.8rem;
         display: block;
-
-        + small {
-          font-size: 0.75rem;
-          color: #424242;
-        }
       }
     }
   }
@@ -113,52 +155,10 @@
       list-style: none;
 
       li:before {
-        content: "-";
+        content: '-';
         position: absolute;
         margin-left: -12px;
       }
     }
   }
 </style>
-
-<section
-  class="col-centered container"
-  id="{section.id}"
-  bind:this={sectionElement}
->
-  <div class="col-full">
-    <slot>
-      <h2>{section.title}</h2>
-      {#each section.items as item}
-        <div class="flex-container">
-          <div class="flex-media-logo">
-            <img src="/assets/{item.asset}" alt="{item.title}">
-          </div>
-          <div class="flex-title">
-            <h3>{item.title}
-              {#if item.link}
-                <a href="{item.link}" target="_blank">
-                  <img src="/assets/link-external.svg" alt="{item.title}"/>
-                </a>
-              {/if}
-              <small>{item.subtitle}</small>
-              {#if item.detail}
-                <small>{item.detail}</small>
-              {/if}
-            </h3>
-          </div>
-        </div>
-        <div class="content-left-offset">
-          <p>{@html item.content.intro}</p>
-          {#if item.content.points && item.content.points.length}
-            <ul>
-              {#each item.content.points as point}
-                <li>{@html point}</li>
-              {/each}
-            </ul>
-          {/if}
-        </div>
-      {/each}
-    </slot>
-  </div>
-</section>
