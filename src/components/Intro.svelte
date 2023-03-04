@@ -1,4 +1,9 @@
-<section class="col-centered container" id="home">
+<script lang="ts">
+  let sectionElement;
+  export const getElement = () => sectionElement;
+</script>
+
+<section class="col-centered container" id="home" bind:this={sectionElement}>
   <div class="col-full">
     <div class="flex-container">
       <div class="flex-media-obj">

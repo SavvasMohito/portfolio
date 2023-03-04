@@ -1,10 +1,12 @@
 <script lang="ts">
-  export let section;
   import { FullList, Record } from 'svelte-pocketbase';
   import Date from './Date.svelte';
+  let sectionElement;
+  export let section;
+  export const getElement = () => sectionElement;
 </script>
 
-<section class="col-centered container" id={section.name}>
+<section class="col-centered container" id={section.name} bind:this={sectionElement}>
   <div class="col-full">
     <slot>
       <h2>{section.title}</h2>
