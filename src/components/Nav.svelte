@@ -13,7 +13,7 @@
   };
 </script>
 
-<div class="nav-icon{navbarOpen ? ' open' : ''}" on:click={toggleNavbar}>
+<div class="nav-icon{navbarOpen ? ' open' : ''}" on:click={toggleNavbar} on:keypress={toggleNavbar}>
   <span /><span /><span /><span />
 </div>
 <nav class={navbarOpen ? ' open' : ''}>
@@ -22,6 +22,7 @@
       <li
         class={activeSection === section ? 'selected' : ''}
         on:click={() => handleSectionClick(section)}
+        on:keypress={() => handleSectionClick(section)}
       >
         <a href="#{section}">{section.charAt(0).toUpperCase() + section.slice(1)}</a>
       </li>
