@@ -14,12 +14,19 @@
         {#each records as item}
           <div class="flex-container">
             <div class="flex-media-logo">
-              <Record collection="photos" id={item.photo} query={{ $autoCancel: false }} let:record>
-                <img
-                  src="https://pb.savman.dev/api/files/photos/{record.id}/{record.photo}"
-                  alt={item.subtitle}
-                />
-              </Record>
+              {#if item.photo}
+                <Record
+                  collection="photos"
+                  id={item.photo}
+                  query={{ $autoCancel: false }}
+                  let:record
+                >
+                  <img
+                    src="https://pb.savman.dev/api/files/photos/{record.id}/{record.photo}"
+                    alt={item.subtitle}
+                  />
+                </Record>
+              {/if}
             </div>
             <div class="flex-title">
               <h3>
