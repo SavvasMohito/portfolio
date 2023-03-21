@@ -4,13 +4,23 @@
   let convertedDate: string;
 
   const dateToInternalDate = (start: string, end: string) => {
-    start = start.substring(0, 7);
-    let d = new Date(start).toLocaleString('en-US', { year: 'numeric', month: 'long' });
-    if (end) {
-      end = end.substring(0, 7);
-      d += ' - ' + new Date(end).toLocaleString('en-US', { year: 'numeric', month: 'long' });
-    } else {
-      d += ' - Present';
+    let d = '';
+    if (start)
+      start = new Date(start.substring(0, 7)).toLocaleString('en-US', {
+        year: 'numeric',
+        month: 'long',
+      });
+    if (end)
+      end = new Date(end.substring(0, 7)).toLocaleString('en-US', {
+        year: 'numeric',
+        month: 'long',
+      });
+    if (start && !end) {
+      d = start + ' - Present';
+    } else if (!start && end) {
+      d = end;
+    } else if (start && end) {
+      d += start + ' - ' + end;
     }
     return d;
   };
