@@ -1,5 +1,5 @@
 {
-  "name": "Sveltekit template dev container",
+  "name": "Sveltekit portfolio dev container",
   "image": "mcr.microsoft.com/devcontainers/typescript-node:18-bullseye",
   "extensions": [
     "bradlc.vscode-tailwindcss",
