@@ -12,7 +12,7 @@
 <footer class="col-full container">
   <div>
     <p>
-      Built with SvelteKit, PocketBase, Typescript and Tailwind CSS | Hosted on <a
+      Built with SvelteKit, PocketBase, Typescript and Sass | Hosted on <a
         href="https://fly.io"
         rel="noopener noreferrer"
         target="_blank">fly.io</a
