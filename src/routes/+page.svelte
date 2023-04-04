@@ -7,7 +7,7 @@
   import { FullList, pbStore } from 'svelte-pocketbase';
   pbStore.set('https://pb.savman.dev/');
 
-  let sectionComponents: any = {};
+  let sectionComponents = {};
   let activeSectionId = 0;
 
   const handleScroll = () => {
