@@ -10,7 +10,12 @@
   <div class="col-full">
     <slot>
       <h2>{section.title}</h2>
-      <FullList collection={section.name} batch={50} query={{ sort: '-start_date' }} let:records>
+      <FullList
+        collection={section.name}
+        batch={50}
+        query={{ sort: section.name == 'experience' ? '-start_date' : '-end_date' }}
+        let:records
+      >
         {#each records as item}
           <div class="flex-container">
             <div class="flex-media-logo">
@@ -51,7 +56,7 @@
             {#if item.points && item.points.length}
               <ul>
                 {#each item.points as point}
-                  <li>{point}</li>
+                  <li>{@html point}</li>
                 {/each}
               </ul>
             {/if}
