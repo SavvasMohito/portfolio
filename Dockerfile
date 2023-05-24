@@ -9,8 +9,6 @@ COPY . .
 
 RUN npm install
 RUN npm run build
-RUN npx --yes playwright install
-RUN npx --yes playwright install-deps 
 
 #######################################
 # Serve stage
