@@ -1,8 +1,22 @@
 name: Fly Deploy
+
 on:
   push:
-    branches:
-      - production
+    branches: ['production']
+    paths-ignore:
+      - README.md
+      - LICENSE
+      - .npmrc
+      - .prettierrc
+      - .prettierignore
+      - .gitignore
+      - .github/**
+      - .vscode/**
+      - .devcontainer/**
+  pull_request_target:
+    branches: ['production']
+    types: ['closed']
+
 jobs:
   deploy:
     name: Deploy app
