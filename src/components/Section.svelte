@@ -1,69 +1,56 @@
 <script lang="ts">
-  import { FullList, Record } from 'svelte-pocketbase';
+  import type { Record } from 'pocketbase';
+  import type { photosType } from 'src/routes/+page';
   import Date from './Date.svelte';
-  let sectionElement;
-  export let section;
+  let sectionElement: any;
+  export let data: Record[];
+  export let section: Record;
+  export let photos: photosType;
   export const getElement = () => sectionElement;
 </script>
 
 <section class="col-centered container" id={section.name} bind:this={sectionElement}>
   <div class="col-full">
-    <slot>
-      <h2>{section.title}</h2>
-      <FullList
-        collection={section.name}
-        batch={50}
-        query={{ sort: section.name == 'experience' ? '-start_date' : '-end_date' }}
-        let:records
-      >
-        {#each records as item}
-          <div class="flex-container">
-            <div class="flex-media-logo">
-              {#if item.photo}
-                <Record
-                  collection="photos"
-                  id={item.photo}
-                  query={{ $autoCancel: false }}
-                  let:record
-                >
-                  <img
-                    src="https://pb.savman.dev/api/files/photos/{record.id}/{record.photo}"
-                    alt={item.subtitle}
-                  />
-                </Record>
-              {/if}
-            </div>
-            <div class="flex-title">
-              <h3>
-                {item.title}
-                {#if item.link}
-                  <a href={item.link} target="_blank" rel="noreferrer">
-                    <img src="/assets/link-external.svg" alt={item.title} />
-                  </a>
-                {/if}
-                <small>{item.subtitle}</small>
-                {#if item.location}
-                  <small class="location">{item.location}</small>
-                {/if}
-                <Date bind:start={item.start_date} bind:end={item.end_date} />
-              </h3>
-            </div>
-          </div>
-          <div class="content-left-offset">
-            {#if item.description}
-              <p>{item.description}</p>
+    <h2>{section.title}</h2>
+    {#each data as item}
+      <div class="flex-container">
+        <div class="flex-media-logo">
+          {#if item.photo}
+            <img
+              src="https://pb.savman.dev/api/files/photos/{item.photo}/{photos[item.photo].photo}"
+              alt={item.subtitle}
+            />
+          {/if}
+        </div>
+        <div class="flex-title">
+          <h3>
+            {item.title}
+            {#if item.link}
+              <a href={item.link} target="_blank" rel="noreferrer">
+                <img src="/assets/link-external.svg" alt={item.title} />
+              </a>
             {/if}
-            {#if item.points && item.points.length}
-              <ul>
-                {#each item.points as point}
-                  <li>{@html point}</li>
-                {/each}
-              </ul>
+            <small>{item.subtitle}</small>
+            {#if item.location}
+              <small class="location">{item.location}</small>
             {/if}
-          </div>
-        {/each}
-      </FullList>
-    </slot>
+            <Date bind:start={item.start_date} bind:end={item.end_date} />
+          </h3>
+        </div>
+      </div>
+      <div class="content-left-offset">
+        {#if item.description}
+          <p>{item.description}</p>
+        {/if}
+        {#if item.points && item.points.length}
+          <ul>
+            {#each item.points as point}
+              <li>{@html point}</li>
+            {/each}
+          </ul>
+        {/if}
+      </div>
+    {/each}
   </div>
 </section>
 

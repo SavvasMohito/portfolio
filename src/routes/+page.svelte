@@ -3,12 +3,14 @@
   import Header from '../components/Header.svelte';
   import Intro from '../components/Intro.svelte';
   import Section from '../components/Section.svelte';
+  import type { PageData } from './$types';
+  export let data: PageData;
 
-  import { FullList, pbStore } from 'svelte-pocketbase';
-  pbStore.set('https://pb.savman.dev/');
-
-  let sectionComponents = {};
-  let activeSectionId = 0;
+  interface sectionComponentsType {
+    [key: string]: Section;
+  }
+  let sectionComponents: sectionComponentsType = {};
+  let activeSectionId: number = 0;
 
   const handleScroll = () => {
     const scrollPos =
@@ -21,7 +23,6 @@
       })
       .reverse()
       .find(([_, visible]) => visible);
-
     if (!activeSection) return;
     activeSectionId = activeSection[0].id;
   };
@@ -41,17 +42,21 @@
 </svelte:head>
 
 <svelte:window on:scroll={handleScroll} />
-<FullList collection="sections" batch={50} query={{ sort: '+order' }} let:records>
+
+{#await data.sectionsData then sectionsData}
   <Header
-    sections={['home'].concat(records.map((section) => section.name))}
+    sections={['introduction'].concat(sectionsData.map((section) => section.section.name))}
     activeSection={activeSectionId}
   />
-
-  <Intro bind:this={sectionComponents['home']} />
-
-  {#each records as section}
-    <Section {section} bind:this={sectionComponents[section.name]} />
+  <Intro data={data.introduction} skills={data.skills} />
+  {#each sectionsData as section}
+    <Section
+      photos={data.photos}
+      section={section.section}
+      data={section.data}
+      bind:this={sectionComponents[section.section.name]}
+    />
   {/each}
-</FullList>
+{/await}
 
 <Footer />
