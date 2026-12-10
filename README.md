@@ -16,11 +16,12 @@ npm run dev      # http://localhost:4321
 npm run build    # outputs static files to dist/
 ```
 
-## Deployment (Cloudflare)
+## Deployment (Cloudflare Workers)
 
-In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**, pick this repo and branch `production`, and use:
+The site is served as static assets by a Cloudflare Worker, configured in [`wrangler.jsonc`](wrangler.jsonc). Cloudflare's Git integration builds and deploys on every push:
 
 - Build command: `npm run build`
-- Output directory: `dist`
+- Deploy command: `npx wrangler deploy`
+- Production branch: `production` (other branches get preview URLs)
 
-Then add `savman.dev` under the project's **Custom domains**.
+The custom domain `savman.dev` is attached under the Worker's **Settings → Domains & Routes**.
