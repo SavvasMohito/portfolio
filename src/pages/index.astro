@@ -7,7 +7,6 @@ import {
   projects,
   openSource,
   education,
-  certifications,
   skills,
 } from '../data/profile';
 
@@ -16,6 +15,12 @@ const fmt = (ym?: string) => {
   if (!ym) return 'Present';
   const [y, m] = ym.split('-');
   return `${MONTHS[Number(m) - 1]} ${y}`;
+};
+const icons: Record<string, string> = {
+  GitHub:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>',
+  LinkedIn:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>',
 };
 const countPoints = (r: (typeof experience)[number]) => r.highlights.reduce((n, g) => n + g.points.length, 0);
 
@@ -57,7 +62,7 @@ const year = new Date().getFullYear();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap"
     />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
@@ -73,9 +78,22 @@ const year = new Date().getFullYear();
       </header>
 
       <nav class="links" aria-label="Contact">
-        <a href={`mailto:${profile.email}`}>Email</a>
-        {profile.links.map((l) => <a href={l.href} rel="me noopener" target="_blank">{l.label}</a>)}
-        <a class="cv" href={profile.cv} download>Download CV ↓</a>
+        <a class="btn" href={`mailto:${profile.email}`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" /><path d="m3 7 9 6 9-6" /></svg>
+          Email
+        </a>
+        {
+          profile.links.map((l) => (
+            <a class="btn" href={l.href} rel="me noopener" target="_blank">
+              <Fragment set:html={icons[l.label] ?? ''} />
+              {l.label}
+            </a>
+          ))
+        }
+        <a class="btn btn-primary" href={profile.cv} download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
+          Download CV
+        </a>
       </nav>
 
       <section class="about" aria-label="About">
@@ -120,25 +138,6 @@ const year = new Date().getFullYear();
         }
       </section>
 
-      <section aria-labelledby="h-pub">
-        <h2 id="h-pub">Publications</h2>
-        {
-          publications.map((p) => (
-            <article class="row">
-              <div class="when">{p.year}</div>
-              <div>
-                <h3>{p.title}</h3>
-                <p class="where">{p.authors}</p>
-                <p class="where">{p.venue}</p>
-                <p class="inline-links">
-                  {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}
-                </p>
-              </div>
-            </article>
-          ))
-        }
-      </section>
-
       <section aria-labelledby="h-proj">
         <h2 id="h-proj">Projects &amp; open source</h2>
         {
@@ -177,6 +176,31 @@ const year = new Date().getFullYear();
         </article>
       </section>
 
+      <section aria-labelledby="h-pub">
+        <h2 id="h-pub">Publications</h2>
+        {
+          publications.map((p) => (
+            <article class="row">
+              <div class="when">{p.year}</div>
+              <div>
+                <h3>{p.title}</h3>
+                <p class="where">{p.authors}</p>
+                <p class="where">{p.venue}</p>
+                <p class="inline-links">
+                  {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}
+                </p>
+                {p.abstract && (
+                  <details>
+                    <summary>Abstract</summary>
+                    <p class="prose">{p.abstract}</p>
+                  </details>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </section>
+
       <section aria-labelledby="h-edu">
         <h2 id="h-edu">Education</h2>
         {
@@ -198,6 +222,12 @@ const year = new Date().getFullYear();
                     </a>
                   </p>
                 )}
+                {e.description && (
+                  <details>
+                    <summary>Description</summary>
+                    <p class="prose">{e.description}</p>
+                  </details>
+                )}
               </div>
             </article>
           ))
@@ -215,8 +245,6 @@ const year = new Date().getFullYear();
               </>
             ))
           }
-          <dt>Certified</dt>
-          <dd>{certifications.map((c) => `${c.name} (${c.issuer}, ${c.date})`).join(' · ')}</dd>
         </dl>
       </section>
 

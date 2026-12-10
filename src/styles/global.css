@@ -5,7 +5,7 @@
   --soft: #6a675f;
   --line: #e2ded4;
   --accent: #a84b22;
-  --serif: 'Instrument Serif', Georgia, serif;
+  --raised: #fffdf9;
   --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   color-scheme: light dark;
@@ -19,6 +19,7 @@
     --soft: #9a968c;
     --line: #2f2e2a;
     --accent: #e08a5f;
+    --raised: #1d1d1a;
   }
 }
 
@@ -80,12 +81,11 @@ p {
 }
 
 h1 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(38px, 7vw, 54px);
-  line-height: 1;
-  letter-spacing: -0.01em;
-  margin: 0 0 10px;
+  font-weight: 600;
+  font-size: clamp(30px, 6vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 0 0 8px;
 }
 
 .role {
@@ -104,24 +104,48 @@ h1 {
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-top: 24px;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
   font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
 }
 
-.links a {
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 1px;
-  transition: border-color 0.15s;
+.btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
 }
 
-.links a:hover {
+.btn:hover {
+  border-color: var(--soft);
+}
+
+.btn-primary {
+  background: var(--ink);
   border-color: var(--ink);
+  color: var(--paper);
 }
 
-.links a.cv {
-  color: var(--accent);
-  border-color: currentColor;
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .about {
@@ -218,6 +242,10 @@ footer a:hover {
 
 details {
   margin-top: 10px;
+}
+
+.prose {
+  max-width: 62ch;
 }
 
 summary {
@@ -380,7 +408,7 @@ footer {
     padding: 0;
     max-width: none;
   }
-  .links .cv,
+  .btn-primary,
   summary,
   footer {
     display: none;

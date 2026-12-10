@@ -130,6 +130,8 @@ export const publications = [
     authors: 'Savvas Mantzouranidis, Ricardo Britto',
     venue: 'PROMISE 2026, co-located with FSE 2026 · ACM',
     year: '2026',
+    abstract:
+      'Translating high-level business requirements into standards-grounded security requirements remains a persistent challenge in software engineering. Traditional Security Requirements Engineering (SRE) is often manual, error-prone, and too slow for modern development, creating a translation gap that can leave software vulnerable. This paper presents MAS-SRE, a multi-agent framework that automates the transformation of business requirements into traceable security requirements grounded in OWASP ASVS, NIST SP 800–53, and ISO 27001. MAS-SRE orchestrates 10 specialized agents across 4 workflow stages and combines STRIDE-based threat modelling with Retrieval-Augmented Generation (RAG) to produce standards-aligned outputs. Following the Design Science Research Process, the framework was evaluated on 14 industrial use cases through expert assessment by 15 software engineering practitioners and deterministic coverage and traceability metrics. MAS-SRE achieved 100% verification test coverage, 98.6% threat mapping coverage, 87.6% control mapping coverage, and about 40% lower processing time than sequential execution, while also receiving positive practitioner feedback on usefulness and adoption intent. These results indicate that MAS-SRE is a feasible approach for drafting standards-grounded, traceable security requirements.',
     links: [
       { label: 'Paper', href: 'https://doi.org/10.1145/3803846.3807470' },
       { label: 'Code', href: 'https://github.com/SavvasMohito/mas-sre' },
@@ -164,6 +166,8 @@ export const education = [
     location: 'Sweden · Remote',
     start: '2024',
     end: '2026',
+    description:
+      'My Master’s studies in software engineering emphasised modern development processes, continuous improvement, and collaboration with emerging technologies. The curriculum ensured a holistic skill set, encompassing requirement engineering, testing, cloud computing, agile methodologies, machine learning, and software security. My thesis focused on the development of a multi-agent system for translating high-level system requirements into standards-based security specifications, splitting the workload across 10 different agents.',
     thesis: {
       title: 'A Multi-Agent Approach for a Security-Aware Translation of Software Business Requirements',
       href: 'https://bth.diva-portal.org/smash/record.jsf?pid=diva2:2047755',
@@ -175,16 +179,13 @@ export const education = [
     location: 'Thessaloniki, Greece',
     start: '2017',
     end: '2021',
+    description:
+      'My bachelor’s studies encompassed a comprehensive curriculum in computer science and software development. The program provided a well-rounded understanding of diverse topics, from algorithms and object-oriented programming to creating dynamic interfaces, managing databases, implementing Scrum methodologies, exploring networking principles, delving into IoT applications, and emphasising the importance of security in the digital landscape. This education has equipped me with a versatile skill set to navigate the evolving field of technology.',
     thesis: {
       title: 'Study and development of authorization techniques for real-time IoT REST APIs',
       href: 'https://onedrive.live.com/redir?resid=785CF84F25DF54E4!1350&authkey=!AB44QQckz2iKxNI&ithint=file%2cpdf&e=yYkPl4',
     },
   },
-];
-
-export const certifications = [
-  { name: 'Foundation: Introduction to LangChain (Python)', issuer: 'LangChain Academy', date: '2026' },
-  { name: 'LFS158x: Introduction to Kubernetes', issuer: 'edX · Linux Foundation', date: '2022' },
 ];
 
 export const skills: { group: string; items: string }[] = [
@@ -193,5 +194,5 @@ export const skills: { group: string; items: string }[] = [
   { group: 'Backend', items: 'FastAPI, WebSockets, MongoDB, Redis, Git' },
   { group: 'Infra', items: 'Docker, Kubernetes, Helm, NGINX, CI/CD, Linux, Prometheus, Grafana' },
   { group: 'Cloud', items: 'AWS, GCP, Azure' },
-  { group: 'Spoken', items: 'Greek (native), English (full professional)' },
+  { group: 'Spoken', items: 'Greek (native), English (fluent, C2 certified)' },
 ];
