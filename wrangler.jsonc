@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers config: serves the static Astro build from dist/.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "savmandev-portfolio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
