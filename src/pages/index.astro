@@ -1,0 +1,229 @@
+---
+import '../styles/global.css';
+import {
+  profile,
+  experience,
+  publications,
+  projects,
+  openSource,
+  education,
+  certifications,
+  skills,
+} from '../data/profile';
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmt = (ym?: string) => {
+  if (!ym) return 'Present';
+  const [y, m] = ym.split('-');
+  return `${MONTHS[Number(m) - 1]} ${y}`;
+};
+const countPoints = (r: (typeof experience)[number]) => r.highlights.reduce((n, g) => n + g.points.length, 0);
+
+const title = `${profile.name} · ${profile.role}`;
+const canonical = new URL('/', Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  worksFor: { '@type': 'Organization', name: profile.company },
+  address: { '@type': 'PostalAddress', addressLocality: 'Thessaloniki', addressCountry: 'GR' },
+  url: canonical,
+  sameAs: profile.links.map((l) => l.href),
+};
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={profile.description} />
+    <meta name="author" content={profile.name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={profile.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(profile.avatar, Astro.site).href} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <main>
+      <header class="intro">
+        <img class="avatar" src={profile.avatar} alt="" width="88" height="88" />
+        <div>
+          <h1>{profile.name}</h1>
+          <p class="role"><strong>{profile.role}</strong> at the {profile.company}</p>
+          <p class="meta">{profile.location} · working remotely</p>
+        </div>
+      </header>
+
+      <nav class="links" aria-label="Contact">
+        <a href={`mailto:${profile.email}`}>Email</a>
+        {profile.links.map((l) => <a href={l.href} rel="me noopener" target="_blank">{l.label}</a>)}
+        <a class="cv" href={profile.cv} download>Download CV ↓</a>
+      </nav>
+
+      <section class="about" aria-label="About">
+        {profile.about.map((p) => <p>{p}</p>)}
+      </section>
+
+      <section aria-labelledby="h-exp">
+        <h2 id="h-exp">Experience</h2>
+        {
+          experience.map((r) => (
+            <article class="row">
+              <div class="when">
+                {fmt(r.start)} – {fmt(r.end)}
+              </div>
+              <div>
+                <h3>
+                  {r.title}{' '}
+                  <span class="org">
+                    · {r.orgUrl ? <a href={r.orgUrl} target="_blank" rel="noopener">{r.org}</a> : r.org}
+                  </span>
+                </h3>
+                <p class="where">{r.location}</p>
+                <p>{r.summary}</p>
+                <ul class="tags">{r.tags.map((t) => <li>{t}</li>)}</ul>
+                <details>
+                  <summary>{countPoints(r)} highlights</summary>
+                  {r.highlights.map((g) => (
+                    <div class="group">
+                      {g.name && (
+                        <p class="group-name">
+                          <strong>{g.name}</strong>
+                          {g.blurb && <span> · {g.blurb}</span>}
+                        </p>
+                      )}
+                      <ul class="points">{g.points.map((p) => <li>{p}</li>)}</ul>
+                    </div>
+                  ))}
+                </details>
+              </div>
+            </article>
+          ))
+        }
+      </section>
+
+      <section aria-labelledby="h-pub">
+        <h2 id="h-pub">Publications</h2>
+        {
+          publications.map((p) => (
+            <article class="row">
+              <div class="when">{p.year}</div>
+              <div>
+                <h3>{p.title}</h3>
+                <p class="where">{p.authors}</p>
+                <p class="where">{p.venue}</p>
+                <p class="inline-links">
+                  {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </section>
+
+      <section aria-labelledby="h-proj">
+        <h2 id="h-proj">Projects &amp; open source</h2>
+        {
+          projects.map((p) => (
+            <article class="row">
+              <div class="when">Side project</div>
+              <div>
+                <h3>
+                  {p.name}{' '}
+                  <span class="org">
+                    · <a href={p.href} target="_blank" rel="noopener">{p.linkLabel} ↗</a>
+                  </span>
+                </h3>
+                <p>{p.description}</p>
+                <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+              </div>
+            </article>
+          ))
+        }
+        <article class="row">
+          <div class="when">Open source</div>
+          <ul class="oss">
+            {
+              openSource.map((o) => (
+                <li>
+                  <a href={o.href} target="_blank" rel="noopener">
+                    <span>
+                      <span class="repo">{o.repo}</span> {o.title}
+                    </span>
+                    <span class="pr">{o.pr}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+      </section>
+
+      <section aria-labelledby="h-edu">
+        <h2 id="h-edu">Education</h2>
+        {
+          education.map((e) => (
+            <article class="row">
+              <div class="when">
+                {e.start} – {e.end}
+              </div>
+              <div>
+                <h3>
+                  {e.degree} <span class="org">· {e.school}</span>
+                </h3>
+                <p class="where">{e.location}</p>
+                {e.thesis && (
+                  <p class="thesis">
+                    Thesis:{' '}
+                    <a href={e.thesis.href} target="_blank" rel="noopener">
+                      {e.thesis.title} ↗
+                    </a>
+                  </p>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </section>
+
+      <section aria-labelledby="h-skills">
+        <h2 id="h-skills">Toolkit</h2>
+        <dl class="skills">
+          {
+            skills.map((s) => (
+              <>
+                <dt>{s.group}</dt>
+                <dd>{s.items}</dd>
+              </>
+            ))
+          }
+          <dt>Certified</dt>
+          <dd>{certifications.map((c) => `${c.name} (${c.issuer}, ${c.date})`).join(' · ')}</dd>
+        </dl>
+      </section>
+
+      <footer>
+        <span>© {year} {profile.name}</span>
+        <a href="https://github.com/SavvasMohito/portfolio" target="_blank" rel="noopener">Source</a>
+      </footer>
+    </main>
+  </body>
+</html>
